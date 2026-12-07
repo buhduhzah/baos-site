@@ -45,13 +45,13 @@ var box=document.querySelector('.chatbox'),form=document.querySelector('.cform')
 var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback'),count=box.querySelector('.chatcount'),alt=box.querySelector('.chatalt'),oldSet=form._set;
 var d={},cur=null,idx=-1,hist=[],opts=null,MAIL='info@bayareaofficesystems.com';
 var steps=[
- {k:'type',q:'Hi. Looking for a quote on a copier?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
+ {k:'type',q:'Hi. How can we help you?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
  {k:'name',q:"What's your name?",req:'Add your name so we can reply.',ac:'name'},
  {k:'email',q:function(){return 'Thanks, '+d.name.split(' ')[0]+'. What email should we reply to?'},req:'Add an email address so we can reply.',email:true,ac:'email'},
  {k:'company',q:'What company or school are you with?',req:'Add your company or school so we know who we are helping.',ac:'organization'},
  {k:'volume',q:'Roughly how many pages do you print a month?',chips:['Under 1,000','1,000 to 3,000','3,000 to 10,000','Over 10,000','Not sure'],map:{'Not sure':''},pick:true,only:'Get a quote'},
  {k:'message',q:function(){return d.type==='Get a quote'?'Tell us more about what you are looking for.':d.type==='Service or toner'?'Which machine, what is going on, and any error code on the screen? For toner, which colors?':'What would you like to know?'},
-  chips:function(){return d.type==='Get a quote'?['Skip']:[]},req:function(){return d.type==='Get a quote'?'':'Add a short message so we know how to help.'}}
+  req:'Add a line or two so we know how to help.'}
 ];
 function val(v){return typeof v==='function'?v():v}
 function bottom(){log.scrollTop=log.scrollHeight}
@@ -91,7 +91,7 @@ function send(){
   for(var k in d){if(d[k])data[k]=d[k]}
   data.subject=(data.type||'Website message')+' from '+(data.company||data.name)+' (website)';
   fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
-   .then(function(r){return r.json()}).then(function(j){p.textContent=j.success?'Thanks, we got your message. We will reply by email, usually within one business day.':'Something went wrong. Please email us at '+MAIL+'.';done(j.success)})
+   .then(function(r){return r.json()}).then(function(j){p.textContent=j.success?"Message sent! We'll get back to you as soon as possible.":'Something went wrong. Please email us at '+MAIL+'.';done(j.success)})
    .catch(function(){p.textContent='Something went wrong. Please email us at '+MAIL+'.';done(false)});
 }
 function done(ok){options([ok?'Send another message':'Try again'],false,function(){if(ok){d={};hist=[];log.innerHTML='';opts=null;idx=-1;ask(true)}else{send()}})}
