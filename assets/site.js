@@ -38,3 +38,52 @@ if('IntersectionObserver' in window){
 })();
 
 if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)setTimeout(function(){h.scrollIntoView()},0);}
+
+/* contact: chat-style questions. The regular form stays as the fallback when scripts are off. */
+(function(){
+var box=document.querySelector('.chatbox'),form=document.querySelector('.cform');if(!box||!form)return;
+var log=box.querySelector('.chatlog'),chips=box.querySelector('.chatchips'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend');
+var d={},cur=null,idx=-1,started=false,MAIL='info@bayareaofficesystems.com';
+var steps=[
+ {k:'type',q:'Hi. What can we help with?',chips:['A quote','Service or toner','A question'],map:{'A quote':'Get a quote','A question':'Question'},pick:true},
+ {k:'name',q:"What's your name?",req:'Add your name so we can reply.',ac:'name'},
+ {k:'email',q:function(){return 'Thanks, '+d.name.split(' ')[0]+'. What email should we reply to?'},req:'Add an email address so we can reply.',email:true,ac:'email'},
+ {k:'company',q:'Company or school?',chips:['Skip'],ac:'organization'},
+ {k:'volume',q:'Roughly how many pages do you print a month?',chips:['Under 1,000','1,000 to 3,000','3,000 to 10,000','Over 10,000','Not sure'],map:{'Not sure':''},pick:true,only:'Get a quote'},
+ {k:'message',q:function(){return d.type==='Get a quote'?'Anything else we should know, like your current copier, paper sizes or stapling?':d.type==='Service or toner'?'Which machine, what is going on, and any error code on the screen? For toner, which colors?':'What would you like to know?'},
+  chips:function(){return d.type==='Get a quote'?['Skip']:[]},req:function(){return d.type==='Get a quote'?'':'Add a short message so we know how to help.'}}
+];
+function val(v){return typeof v==='function'?v():v}
+function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+function ask(focus){
+  do{idx++}while(steps[idx]&&steps[idx].only&&steps[idx].only!==d.type);
+  cur=steps[idx];if(!cur){send();return}
+  say('cb',val(cur.q));chips.innerHTML='';
+  (val(cur.chips)||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){answer(c,true)});chips.appendChild(b)});
+  row.hidden=!!cur.pick;inp.value='';inp.type=cur.email?'email':'text';inp.setAttribute('autocomplete',cur.ac||'off');
+  if(focus&&!cur.pick)inp.focus({preventScroll:true});
+  log.scrollTop=log.scrollHeight;
+}
+function answer(v,chip){
+  if(!cur)return;v=(v||'').trim();var need=val(cur.req);
+  if(!chip){if(!v&&need){say('cb',need);return}if(!v&&!need){v='Skip';chip=true}if(cur.email&&(v.indexOf('@')<1||v.indexOf(' ')>-1)){say('cb',cur.req);return}}
+  say('cu',v);
+  d[cur.k]=chip?((cur.map&&v in cur.map)?cur.map[v]:(v==='Skip'?'':v)):v;
+  chips.innerHTML='';setTimeout(function(){ask(true)},260);
+}
+function send(){
+  cur=null;row.hidden=true;chips.innerHTML='';var p=say('cb','Sending...');
+  var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
+  for(var k in d){if(d[k])data[k]=d[k]}
+  data.subject=(data.type||'Website message')+' from '+(data.company||data.name)+' (website)';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+   .then(function(r){return r.json()}).then(function(j){p.textContent=j.success?'Thanks, we got your message. We will reply by email, usually within one business day.':'Something went wrong. Please email us at '+MAIL+'.';done(j.success)})
+   .catch(function(){p.textContent='Something went wrong. Please email us at '+MAIL+'.';done(false)});
+}
+function done(ok){var b=document.createElement('button');b.type='button';b.textContent=ok?'Send another message':'Try again';
+  b.addEventListener('click',function(){if(ok){d={};log.innerHTML='';idx=-1;ask(true)}else{chips.innerHTML='';send()}});chips.appendChild(b);log.scrollTop=log.scrollHeight}
+btn.addEventListener('click',function(){answer(inp.value)});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answer(inp.value)}});
+form.hidden=true;box.hidden=false;ask(false);
+form._set=function(t){if(idx===0&&cur){var label=t==='Get a quote'?'A quote':t==='Question'?'A question':t;answer(label,true)}};
+})();
