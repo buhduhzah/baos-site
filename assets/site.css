@@ -247,13 +247,17 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatlog .cu{align-self:flex-end;background:var(--slate);color:#fff;padding:9px 14px;font-size:16px}
 @keyframes chatin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.chatlog p{animation:none}}
-.chatchips{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 14px}
-.chatchips:empty{display:none}
-.chatchips button{font:15px var(--font);padding:9px 14px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
-.chatchips button:hover{background:var(--slate);color:#fff}
+.chatopts{display:flex;flex-wrap:wrap;gap:8px;padding-left:44px;align-items:center}
+.chatopts button{font:15px var(--font);padding:9px 14px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer}
+.chatopts button:hover{background:var(--slate);color:#fff}
+.chatopts.lead button:first-child{width:240px;max-width:100%;margin-right:calc(100% - 240px);background:var(--slate);color:#fff;text-transform:uppercase;letter-spacing:.15em;font:500 13px var(--font);padding:15px 26px;box-shadow:3px 3px 0 var(--ink);margin-bottom:10px}
+.chatopts.lead button:not(:first-child){border:0;background:none;padding:4px 0;margin-right:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
+.chatopts.lead button:not(:first-child):hover{color:var(--ink);background:none}
+.chatback{align-self:flex-start;border:0;background:none;font:13px var(--font);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:8px 18px 10px;cursor:pointer}
+.chatback[hidden]{display:none}
 .chatrow{display:flex;border-top:1px solid var(--ink)}
 .chatrow .chatin{flex:1;min-width:0;border:0;background:transparent;font-size:17px;padding:16px 18px}
 .chatrow .chatin:focus{outline:none;box-shadow:inset 0 -3px 0 var(--slate-dk)}
 .chatsend{border:0;border-left:1px solid var(--ink);background:var(--slate);color:#fff;font:500 13px var(--font);text-transform:uppercase;letter-spacing:.15em;padding:0 22px;cursor:pointer}
-.chatsend:focus-visible,.chatchips button:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
-@media (max-width:520px){.chatlog{padding:18px 16px 12px}.chatchips{padding:0 16px 12px}.chatbox{height:400px}}
+.chatsend:focus-visible,.chatopts button:focus-visible,.chatback:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
+@media (max-width:520px){.chatlog{padding:18px 16px 12px}.chatbox{height:400px}}

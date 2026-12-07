@@ -42,10 +42,10 @@ if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)set
 /* contact: chat-style questions. The regular form stays as the fallback when scripts are off. */
 (function(){
 var box=document.querySelector('.chatbox'),form=document.querySelector('.cform');if(!box||!form)return;
-var log=box.querySelector('.chatlog'),chips=box.querySelector('.chatchips'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend');
-var d={},cur=null,idx=-1,started=false,MAIL='info@bayareaofficesystems.com';
+var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback');
+var d={},cur=null,idx=-1,hist=[],opts=null,MAIL='info@bayareaofficesystems.com';
 var steps=[
- {k:'type',q:'Hi. What can we help with?',chips:['A quote','Service or toner','A question'],map:{'A quote':'Get a quote','A question':'Question'},pick:true},
+ {k:'type',q:'Hi. Looking for a quote on a copier?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
  {k:'name',q:"What's your name?",req:'Add your name so we can reply.',ac:'name'},
  {k:'email',q:function(){return 'Thanks, '+d.name.split(' ')[0]+'. What email should we reply to?'},req:'Add an email address so we can reply.',email:true,ac:'email'},
  {k:'company',q:'What company or school are you with?',req:'Add your company or school so we know who we are helping.',ac:'organization'},
@@ -54,25 +54,38 @@ var steps=[
   chips:function(){return d.type==='Get a quote'?['Skip']:[]},req:function(){return d.type==='Get a quote'?'':'Add a short message so we know how to help.'}}
 ];
 function val(v){return typeof v==='function'?v():v}
-function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);log.scrollTop=log.scrollHeight;return p}
+function bottom(){log.scrollTop=log.scrollHeight}
+function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);bottom();return p}
+function options(list,lead,fn){
+  if(opts){opts.remove();opts=null}if(!list||!list.length)return;
+  opts=document.createElement('div');opts.className='chatopts'+(lead?' lead':'');
+  list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){fn(c)});opts.appendChild(b)});
+  log.appendChild(opts);bottom();
+}
 function ask(focus){
   do{idx++}while(steps[idx]&&steps[idx].only&&steps[idx].only!==d.type);
   cur=steps[idx];if(!cur){send();return}
-  say('cb',val(cur.q));chips.innerHTML='';
-  (val(cur.chips)||[]).forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){answer(c,true)});chips.appendChild(b)});
+  cur.mark=log.children.length;say('cb',val(cur.q));
+  options(val(cur.chips),cur.lead,function(c){answer(c,true)});
   row.hidden=!!cur.pick;inp.value='';inp.type=cur.email?'email':'text';inp.setAttribute('autocomplete',cur.ac||'off');
+  back.hidden=!hist.length;
   if(focus&&!cur.pick)inp.focus({preventScroll:true});
-  log.scrollTop=log.scrollHeight;
+  bottom();
 }
 function answer(v,chip){
   if(!cur)return;v=(v||'').trim();var need=val(cur.req);
   if(!chip){if(!v&&need){say('cb',need);return}if(!v&&!need){v='Skip';chip=true}if(cur.email&&(v.indexOf('@')<1||v.indexOf(' ')>-1)){say('cb',cur.req);return}}
-  say('cu',v);
+  options(null);say('cu',v);
   d[cur.k]=chip?((cur.map&&v in cur.map)?cur.map[v]:(v==='Skip'?'':v)):v;
-  chips.innerHTML='';setTimeout(function(){ask(true)},260);
+  hist.push(idx);cur=null;setTimeout(function(){ask(true)},260);
+}
+function goBack(){
+  if(!hist.length)return;var i=hist.pop(),s=steps[i];options(null);
+  while(log.children.length>s.mark)log.lastChild.remove();
+  delete d[s.k];idx=i-1;ask(true);
 }
 function send(){
-  cur=null;row.hidden=true;chips.innerHTML='';var p=say('cb','Sending...');
+  cur=null;row.hidden=true;back.hidden=true;options(null);var p=say('cb','Sending...');
   var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
   for(var k in d){if(d[k])data[k]=d[k]}
   data.subject=(data.type||'Website message')+' from '+(data.company||data.name)+' (website)';
@@ -80,10 +93,10 @@ function send(){
    .then(function(r){return r.json()}).then(function(j){p.textContent=j.success?'Thanks, we got your message. We will reply by email, usually within one business day.':'Something went wrong. Please email us at '+MAIL+'.';done(j.success)})
    .catch(function(){p.textContent='Something went wrong. Please email us at '+MAIL+'.';done(false)});
 }
-function done(ok){var b=document.createElement('button');b.type='button';b.textContent=ok?'Send another message':'Try again';
-  b.addEventListener('click',function(){if(ok){d={};log.innerHTML='';idx=-1;ask(true)}else{chips.innerHTML='';send()}});chips.appendChild(b);log.scrollTop=log.scrollHeight}
+function done(ok){options([ok?'Send another message':'Try again'],false,function(){if(ok){d={};hist=[];log.innerHTML='';opts=null;idx=-1;ask(true)}else{send()}})}
 btn.addEventListener('click',function(){answer(inp.value)});
+back.addEventListener('click',goBack);
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answer(inp.value)}});
 form.hidden=true;box.hidden=false;ask(false);
-form._set=function(t){if(idx===0&&cur){var label=t==='Get a quote'?'A quote':t==='Question'?'A question':t;answer(label,true)}};
+form._set=function(t){if(idx===0&&cur){answer(t==='Question'?'Something else':t,true)}};
 })();
