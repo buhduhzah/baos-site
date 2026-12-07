@@ -229,3 +229,12 @@ html{overflow-x:clip}
 .reviews .cell{display:flex;flex-direction:column}
 .reviews .q{margin-top:0;font-size:16px;color:var(--ink);flex:1}
 .reviews .who{margin-top:16px;font-weight:600;color:var(--ink)}
+/* quote form: optional details tucked behind one link */
+details.qx{display:block}
+details.qx summary{cursor:pointer;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;list-style:none;padding:4px 0}
+details.qx summary::-webkit-details-marker{display:none}
+details.qx summary::before{content:"+ ";text-decoration:none;display:inline-block;width:1em}
+details.qx[open] summary::before{content:"\2212 "}
+details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
+.qx .qg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media (max-width:860px){.qx .qg{grid-template-columns:1fr}}
