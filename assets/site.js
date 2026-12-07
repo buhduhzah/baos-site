@@ -50,7 +50,7 @@ var steps=[
  {k:'email',q:function(){return 'Thanks, '+d.name.split(' ')[0]+'. What email should we reply to?'},req:'Add an email address so we can reply.',email:true,ac:'email'},
  {k:'company',q:'What company or school are you with?',req:'Add your company or school so we know who we are helping.',ac:'organization'},
  {k:'volume',q:'Roughly how many pages do you print a month?',chips:['Under 1,000','1,000 to 3,000','3,000 to 10,000','Over 10,000','Not sure'],map:{'Not sure':''},pick:true,only:'Get a quote'},
- {k:'message',q:function(){return d.type==='Get a quote'?'Anything else we should know, like your current copier, paper sizes or stapling?':d.type==='Service or toner'?'Which machine, what is going on, and any error code on the screen? For toner, which colors?':'What would you like to know?'},
+ {k:'message',q:function(){return d.type==='Get a quote'?'Tell us more about what you are looking for.':d.type==='Service or toner'?'Which machine, what is going on, and any error code on the screen? For toner, which colors?':'What would you like to know?'},
   chips:function(){return d.type==='Get a quote'?['Skip']:[]},req:function(){return d.type==='Get a quote'?'':'Add a short message so we know how to help.'}}
 ];
 function val(v){return typeof v==='function'?v():v}
