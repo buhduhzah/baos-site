@@ -42,7 +42,7 @@ if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)set
 /* contact: chat-style questions. The regular form stays as the fallback when scripts are off. */
 (function(){
 var box=document.querySelector('.chatbox'),form=document.querySelector('.cform');if(!box||!form)return;
-var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback');
+var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback'),count=box.querySelector('.chatcount'),alt=box.querySelector('.chatalt'),oldSet=form._set;
 var d={},cur=null,idx=-1,hist=[],opts=null,MAIL='info@bayareaofficesystems.com';
 var steps=[
  {k:'type',q:'Hi. Looking for a quote on a copier?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
@@ -69,6 +69,7 @@ function ask(focus){
   options(val(cur.chips),cur.lead,function(c){answer(c,true)});
   row.hidden=!!cur.pick;inp.value='';inp.type=cur.email?'email':'text';inp.setAttribute('autocomplete',cur.ac||'off');
   back.hidden=!hist.length;
+  var tot=steps.filter(function(s){return !s.only||s.only===d.type}).length,n=steps.slice(0,idx+1).filter(function(s){return !s.only||s.only===d.type}).length;count.textContent=idx>0?n+' of '+tot:'';
   if(focus&&!cur.pick)inp.focus({preventScroll:true});
   bottom();
 }
@@ -85,7 +86,7 @@ function goBack(){
   delete d[s.k];idx=i-1;ask(true);
 }
 function send(){
-  cur=null;row.hidden=true;back.hidden=true;options(null);var p=say('cb','Sending...');
+  cur=null;row.hidden=true;back.hidden=true;count.textContent='';options(null);var p=say('cb','Sending...');
   var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
   for(var k in d){if(d[k])data[k]=d[k]}
   data.subject=(data.type||'Website message')+' from '+(data.company||data.name)+' (website)';
@@ -96,6 +97,7 @@ function send(){
 function done(ok){options([ok?'Send another message':'Try again'],false,function(){if(ok){d={};hist=[];log.innerHTML='';opts=null;idx=-1;ask(true)}else{send()}})}
 btn.addEventListener('click',function(){answer(inp.value)});
 back.addEventListener('click',goBack);
+alt.addEventListener('click',function(){box.hidden=true;form.hidden=false;form._set=oldSet;var f1=form.querySelector('input[name=name]');if(f1)f1.focus({preventScroll:true})});
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answer(inp.value)}});
 form.hidden=true;box.hidden=false;ask(false);
 form._set=function(t){if(idx===0&&cur){answer(t==='Question'?'Something else':t,true)}};
