@@ -220,3 +220,12 @@ html{overflow-x:clip}
 @media (max-width:380px){.tabs a{padding:13px 4px;font-size:10.5px;letter-spacing:.03em}.brand img{height:38px}}
 .page{display:none}.page.on{display:block}
 .page{display:block}
+/* round 1: shop photo beside Service, team photo in About, review quotes */
+.split .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center}
+.split .photo img{aspect-ratio:5/4}
+@media (max-width:860px){.split .wrap{grid-template-columns:1fr;gap:32px}}
+.photo.wide{grid-column:1/-1}
+.photo.wide img{aspect-ratio:3/2}
+.reviews .cell{display:flex;flex-direction:column}
+.reviews .q{margin-top:0;font-size:16px;color:var(--ink);flex:1}
+.reviews .who{margin-top:16px;font-weight:600;color:var(--ink)}
