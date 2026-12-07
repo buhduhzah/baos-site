@@ -98,8 +98,11 @@ function send(){
 function done(ok){options([ok?'Send another message':'Try again'],false,function(){if(ok){d={};hist=[];log.innerHTML='';opts=null;idx=-1;ask(true)}else{send()}})}
 btn.addEventListener('click',function(){answer(inp.value)});
 back.addEventListener('click',goBack);
-alt.addEventListener('click',function(){box.hidden=true;form.hidden=false;form._set=oldSet;var f1=form.querySelector('input[name=name]');if(f1)f1.focus({preventScroll:true})});
+var fa=form.querySelector('.formalt');
+alt.addEventListener('click',function(){box.hidden=true;form.hidden=false;form._set=oldSet;if(fa)fa.hidden=false;var f1=form.querySelector('input[name=name]');if(f1)f1.focus({preventScroll:true})});
+if(fa)fa.addEventListener('click',function(){form.hidden=true;box.hidden=false;form._set=chatSet});
 inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();answer(inp.value)}});
 form.hidden=true;box.hidden=false;ask(false);
-form._set=function(t){if(idx===0&&cur){answer(t==='Question'?'Something else':t,true)}};
+function chatSet(t){if(idx===0&&cur){answer(t==='Question'?'Something else':t,true)}}
+form._set=chatSet;
 })();

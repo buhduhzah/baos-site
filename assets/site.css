@@ -274,3 +274,7 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatlog.start .chatopts{padding-left:0;justify-content:center}
 .chatlog.start .chatopts.lead button:first-child{margin-left:calc(50% - 120px);margin-right:calc(50% - 120px)}
 .chatlog.start .chatopts.lead button:not(:first-child){margin:0 8px}
+.formnav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.formalt{border:0;background:none;font:13px var(--font);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}
+.formalt[hidden]{display:none}
+.formalt:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
