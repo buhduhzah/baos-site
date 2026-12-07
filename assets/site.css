@@ -268,3 +268,9 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatsend{border:0;border-left:1px solid var(--ink);background:var(--slate);color:#fff;font:500 13px var(--font);text-transform:uppercase;letter-spacing:.15em;padding:0 22px;cursor:pointer}
 .chatsend:focus-visible,.chatopts button:focus-visible,.chatback:focus-visible,.chatalt:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
 @media (max-width:520px){.chatlog{padding:18px 16px 12px}.chatlog{max-height:340px}}
+/* chat: the opening screen is centered; it becomes a left/right conversation after the first tap */
+.chatlog.start{padding-top:30px;padding-bottom:26px}
+.chatlog.start .cb{align-self:center;max-width:100%;padding:56px 0 0;background-position:center top;background-size:46px 46px;font-size:21px;text-align:center}
+.chatlog.start .chatopts{padding-left:0;justify-content:center}
+.chatlog.start .chatopts.lead button:first-child{margin-left:calc(50% - 120px);margin-right:calc(50% - 120px)}
+.chatlog.start .chatopts.lead button:not(:first-child){margin:0 8px}

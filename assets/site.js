@@ -65,6 +65,7 @@ function options(list,lead,fn){
 function ask(focus){
   do{idx++}while(steps[idx]&&steps[idx].only&&steps[idx].only!==d.type);
   cur=steps[idx];if(!cur){send();return}
+  log.classList.toggle('start',idx===0);
   cur.mark=log.children.length;say('cb',val(cur.q));
   options(val(cur.chips),cur.lead?true:cur.quiet?'quiet':false,function(c){answer(c,true)});
   row.hidden=!!cur.pick;inp.value='';inp.type=cur.email?'email':'text';inp.setAttribute('autocomplete',cur.ac||'off');
