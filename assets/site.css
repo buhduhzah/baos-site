@@ -240,7 +240,11 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 @media (max-width:860px){.qx .qg{grid-template-columns:1fr}}
 /* contact: chat-style questions */
 .cform[hidden],.chatbox[hidden],.chatrow[hidden]{display:none}
-.chatbox{background:var(--card);border:1px solid var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0;align-self:start}
+.chatbox{min-width:0;align-self:start}
+.chatcard{background:var(--card);border:1px solid var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column}
+.chatnote{margin-top:12px;font-size:13px;color:var(--ink-2)}
+.chatopts.quiet button{border:0;background:none;padding:0;font-size:13px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+.chatopts.quiet button:hover{background:none;color:var(--ink)}
 .chatlog{max-height:380px;overflow-y:auto;padding:24px 24px 22px;display:flex;flex-direction:column;gap:12px}
 .chatlog p{max-width:86%;overflow-wrap:anywhere;animation:chatin .2s ease}
 .chatlog .cb{font-size:17px;color:var(--ink);padding-left:44px;min-height:34px;background:url(favicon.png) no-repeat left top/34px 34px;display:flex;align-items:center}
@@ -253,9 +257,8 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatopts.lead button:first-child{width:240px;max-width:100%;margin-right:calc(100% - 240px);background:var(--slate);color:#fff;text-transform:uppercase;letter-spacing:.15em;font:500 13px var(--font);padding:15px 26px;box-shadow:3px 3px 0 var(--ink);margin-bottom:10px}
 .chatopts.lead button:not(:first-child){border:0;background:none;padding:4px 0;margin-right:14px;text-decoration:underline;text-underline-offset:3px;color:var(--ink-2)}
 .chatopts.lead button:not(:first-child):hover{color:var(--ink);background:none}
-.chathead{display:flex;justify-content:space-between;gap:16px;padding:12px 24px;border-bottom:1px solid var(--ink);font-size:13px;color:var(--ink-2)}
-.chatcount{white-space:nowrap;font-variant-numeric:tabular-nums}
-.chatfoot{display:flex;justify-content:space-between;gap:16px;padding:8px 18px 10px}
+.chatcount{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink-2)}
+.chatfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 18px 10px}
 .chatback,.chatalt{border:0;background:none;font:13px var(--font);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}
 .chatalt{margin-left:auto}
 .chatback[hidden]{display:none}
@@ -264,4 +267,4 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatrow .chatin:focus{outline:none;box-shadow:inset 0 -3px 0 var(--slate-dk)}
 .chatsend{border:0;border-left:1px solid var(--ink);background:var(--slate);color:#fff;font:500 13px var(--font);text-transform:uppercase;letter-spacing:.15em;padding:0 22px;cursor:pointer}
 .chatsend:focus-visible,.chatopts button:focus-visible,.chatback:focus-visible,.chatalt:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
-@media (max-width:520px){.chatlog{padding:18px 16px 12px}.chathead{padding:10px 16px}.chatlog{max-height:340px}}
+@media (max-width:520px){.chatlog{padding:18px 16px 12px}.chatlog{max-height:340px}}

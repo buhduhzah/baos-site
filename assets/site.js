@@ -51,14 +51,14 @@ var steps=[
  {k:'company',q:'What company or school are you with?',req:'Add your company or school so we know who we are helping.',ac:'organization'},
  {k:'volume',q:'Roughly how many pages do you print a month?',chips:['Under 1,000','1,000 to 3,000','3,000 to 10,000','Over 10,000','Not sure'],map:{'Not sure':''},pick:true,only:'Get a quote'},
  {k:'message',q:function(){return d.type==='Get a quote'?'Tell us more about what you are looking for.':d.type==='Service or toner'?'Which machine, what is going on, and any error code on the screen? For toner, which colors?':'What would you like to know?'},
-  req:'Add a line or two so we know how to help.'}
+  chips:function(){return d.type==='Get a quote'?['Skip this']:[]},map:{'Skip this':''},quiet:true,req:function(){return d.type==='Get a quote'?'':'Add a line or two so we know how to help.'}}
 ];
 function val(v){return typeof v==='function'?v():v}
 function bottom(){log.scrollTop=log.scrollHeight}
 function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);bottom();return p}
 function options(list,lead,fn){
   if(opts){opts.remove();opts=null}if(!list||!list.length)return;
-  opts=document.createElement('div');opts.className='chatopts'+(lead?' lead':'');
+  opts=document.createElement('div');opts.className='chatopts'+(lead===true?' lead':lead==='quiet'?' quiet':'');
   list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){fn(c)});opts.appendChild(b)});
   log.appendChild(opts);bottom();
 }
@@ -66,7 +66,7 @@ function ask(focus){
   do{idx++}while(steps[idx]&&steps[idx].only&&steps[idx].only!==d.type);
   cur=steps[idx];if(!cur){send();return}
   cur.mark=log.children.length;say('cb',val(cur.q));
-  options(val(cur.chips),cur.lead,function(c){answer(c,true)});
+  options(val(cur.chips),cur.lead?true:cur.quiet?'quiet':false,function(c){answer(c,true)});
   row.hidden=!!cur.pick;inp.value='';inp.type=cur.email?'email':'text';inp.setAttribute('autocomplete',cur.ac||'off');
   back.hidden=!hist.length;
   var tot=steps.filter(function(s){return !s.only||s.only===d.type}).length,n=steps.slice(0,idx+1).filter(function(s){return !s.only||s.only===d.type}).length;count.textContent=idx>0?n+' of '+tot:'';
@@ -75,7 +75,7 @@ function ask(focus){
 }
 function answer(v,chip){
   if(!cur)return;v=(v||'').trim();var need=val(cur.req);
-  if(!chip){if(!v&&need){say('cb',need);return}if(!v&&!need){v='Skip';chip=true}if(cur.email&&(v.indexOf('@')<1||v.indexOf(' ')>-1)){say('cb',cur.req);return}}
+  if(!chip){if(!v&&need){say('cb',need);return}if(!v&&!need){v='Skip this';chip=true}if(cur.email&&(v.indexOf('@')<1||v.indexOf(' ')>-1)){say('cb',cur.req);return}}
   options(null);say('cu',v);
   d[cur.k]=chip?((cur.map&&v in cur.map)?cur.map[v]:(v==='Skip'?'':v)):v;
   hist.push(idx);cur=null;setTimeout(function(){ask(true)},260);
