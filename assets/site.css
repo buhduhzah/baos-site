@@ -287,3 +287,7 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .bar .nums .tel{font-variant-numeric:tabular-nums}
 @media (max-width:1080px){.since{display:none}}
 @media (max-width:860px){.bar .nums{margin-left:auto}.bar .tel.txt{display:inline;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.bar .tel.txt span{display:none}.bar .nums+.btn{margin-left:0}.bar{gap:16px}}
+/* chat: breathing room between a question and its answer buttons */
+.chatlog .chatopts{margin-top:8px}
+.chatlog.start .chatopts{margin-top:4px}
+.chatlog{padding-bottom:16px}
