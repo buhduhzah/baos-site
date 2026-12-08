@@ -291,3 +291,6 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .chatlog .chatopts{margin-top:8px}
 .chatlog.start .chatopts{margin-top:4px}
 .chatlog{padding-bottom:16px}
+/* chat: the final Send button */
+.chatopts.go button{background:var(--slate);color:#fff;text-transform:uppercase;letter-spacing:.15em;font:500 13px var(--font);padding:15px 30px;box-shadow:3px 3px 0 var(--ink)}
+.chatopts.go button:hover{background:var(--slate-dk)}

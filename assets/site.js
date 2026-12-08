@@ -63,13 +63,13 @@ function bottom(){log.scrollTop=log.scrollHeight}
 function say(cls,txt){var p=document.createElement('p');p.className=cls;p.textContent=txt;log.appendChild(p);bottom();return p}
 function options(list,lead,fn){
   if(opts){opts.remove();opts=null}if(!list||!list.length)return;
-  opts=document.createElement('div');opts.className='chatopts'+(lead===true?' lead':lead==='quiet'?' quiet':'');
+  opts=document.createElement('div');opts.className='chatopts'+(lead===true?' lead':lead?' '+lead:'');
   list.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){fn(c)});opts.appendChild(b)});
   log.appendChild(opts);bottom();
 }
 function ask(focus){
   do{idx++}while(steps[idx]&&steps[idx].only&&steps[idx].only!==d.type);
-  cur=steps[idx];if(!cur){send();return}
+  cur=steps[idx];if(!cur){confirmSend();return}
   log.classList.toggle('start',idx===0);
   cur.mark=log.children.length;say('cb',val(cur.q));
   options(val(cur.chips),cur.lead?true:cur.quiet?'quiet':false,function(c){answer(c,true)});
@@ -85,6 +85,11 @@ function answer(v,chip){
   if(!t0)t0=Date.now();options(null);say('cu',v);
   d[cur.k]=chip?((cur.map&&v in cur.map)?cur.map[v]:(v==='Skip'?'':v)):v;
   hist.push(idx);cur=null;setTimeout(function(){ask(true)},260);
+}
+function confirmSend(){
+  row.hidden=true;count.textContent='';back.hidden=!hist.length;
+  say('cb','That is everything. We will reply to '+d.email+'.');
+  options(['Send message'],'go',function(){send()});
 }
 function goBack(){
   if(!hist.length)return;var i=hist.pop(),s=steps[i];options(null);
