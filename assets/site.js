@@ -45,7 +45,7 @@ if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)set
 (function(){
 var box=document.querySelector('.chatbox'),form=document.querySelector('.cform');if(!box||!form)return;
 var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback'),count=box.querySelector('.chatcount'),alt=box.querySelector('.chatalt'),oldSet=form._set;
-var d={},cur=null,idx=-1,hist=[],opts=null,t0=0,nudge=0,MAIL='info@bayareaofficesystems.com';
+var d={},cur=null,idx=-1,hist=[],opts=null,t0=0,nudge=0,lastp=null,MAIL='info@bayareaofficesystems.com';
 var steps=[
  {k:'type',q:'Hi. How can we help you?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
  {k:'name',q:"What's your name?",req:'Add your name so we can reply.',ac:'name'},
@@ -88,7 +88,7 @@ function answer(v,chip){
 }
 function confirmSend(){
   row.hidden=true;count.textContent='Last step';back.hidden=!hist.length;
-  say('cb','One last step. Tap below to send message.');
+  lastp=say('cb','One last step. Tap below to send message.');
   options(['Send message'],'go',function(){send()});
 }
 function goBack(){
@@ -97,7 +97,7 @@ function goBack(){
   delete d[s.k];idx=i-1;ask(true);
 }
 function send(){
-  nudge=0;cur=null;row.hidden=true;back.hidden=true;count.textContent='';options(null);var p=say('cb','Sending...');
+  nudge=0;cur=null;row.hidden=true;back.hidden=true;count.textContent='';options(null);if(lastp){lastp.remove();lastp=null}var p=say('cb','Sending...');
   if(Date.now()-t0<3000){p.textContent='Something went wrong. Please email us at '+MAIL+'.';return}
   var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
   for(var k in d){if(d[k])data[k]=d[k]}
