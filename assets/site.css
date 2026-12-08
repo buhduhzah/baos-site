@@ -278,3 +278,10 @@ details.qx summary:focus-visible{outline:3px solid var(--slate-dk);outline-offse
 .formalt{border:0;background:none;font:13px var(--font);color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;padding:0;cursor:pointer}
 .formalt[hidden]{display:none}
 .formalt:focus-visible{outline:3px solid var(--slate-dk);outline-offset:2px}
+/* header: text number beside the call number; on phones it shrinks to a "Text" link */
+.bar{gap:26px}
+.bar .btn{white-space:nowrap;flex-shrink:0}
+.brand{flex-shrink:0}
+.bar .since{display:none}
+@media (max-width:1020px){.bar .mail{display:none}.bar .tel{margin-left:auto}.bar .tel+.tel{margin-left:0}}
+@media (max-width:860px){.bar .tel.txt{display:inline;margin-left:auto;font-size:15px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.bar .tel.txt span{display:none}.bar .tel.txt+.btn{margin-left:0}.bar{gap:16px}}
