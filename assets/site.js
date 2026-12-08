@@ -10,6 +10,8 @@ document.querySelectorAll('.cform').forEach(function(f){
   f.querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',function(){upd(r.value)})});
   f.addEventListener('submit',function(e){e.preventDefault();var msg=f.querySelector('.fmsg'),btn=f.querySelector('button[type=submit]');
     if(!f.name.value.trim()||!f.email.value.trim()){msg.textContent='Add your name and email so we can reply.';return;}
+    if(f.company&&!f.company.value.trim()){msg.textContent='Add your company or school so we know who we are helping.';return;}
+    var ty=f.querySelector('input[name=type]:checked');if(ty&&ty.value==='Get a quote'&&f.city&&!f.city.value.trim()){msg.textContent='Add the city so we know where the copier is going.';return;}
     if(f.botcheck&&f.botcheck.value){return;}
     var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
     new FormData(f).forEach(function(v,k){if(k!=='botcheck'&&v!=='')data[k]=v;});
