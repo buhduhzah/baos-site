@@ -88,9 +88,8 @@ function answer(v,chip){
 }
 function confirmSend(){
   row.hidden=true;count.textContent='Last step';back.hidden=!hist.length;
-  say('cb','One last step. Tap Send message and we will reply to '+d.email+'.');
+  say('cb','One last step. Tap below to send message.');
   options(['Send message'],'go',function(){send()});
-  var n=nudge=Date.now();setTimeout(function(){if(nudge===n&&opts&&opts.className.indexOf('go')>-1){var p=document.createElement('p');p.className='cb';p.textContent='Not sent yet. Tap Send message to finish.';log.insertBefore(p,opts);bottom()}},20000);
 }
 function goBack(){
   if(!hist.length)return;nudge=0;var i=hist.pop(),s=steps[i];options(null);
