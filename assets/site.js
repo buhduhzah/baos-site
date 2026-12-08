@@ -45,7 +45,7 @@ if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)set
 (function(){
 var box=document.querySelector('.chatbox'),form=document.querySelector('.cform');if(!box||!form)return;
 var log=box.querySelector('.chatlog'),row=box.querySelector('.chatrow'),inp=box.querySelector('.chatin'),btn=box.querySelector('.chatsend'),back=box.querySelector('.chatback'),count=box.querySelector('.chatcount'),alt=box.querySelector('.chatalt'),oldSet=form._set;
-var d={},cur=null,idx=-1,hist=[],opts=null,t0=0,MAIL='info@bayareaofficesystems.com';
+var d={},cur=null,idx=-1,hist=[],opts=null,t0=0,nudge=0,MAIL='info@bayareaofficesystems.com';
 var steps=[
  {k:'type',q:'Hi. How can we help you?',chips:['Get a quote','Service or toner','Something else'],map:{'Something else':'Question'},pick:true,lead:true},
  {k:'name',q:"What's your name?",req:'Add your name so we can reply.',ac:'name'},
@@ -87,17 +87,18 @@ function answer(v,chip){
   hist.push(idx);cur=null;setTimeout(function(){ask(true)},260);
 }
 function confirmSend(){
-  row.hidden=true;count.textContent='';back.hidden=!hist.length;
-  say('cb','That is everything. We will reply to '+d.email+'.');
+  row.hidden=true;count.textContent='Last step';back.hidden=!hist.length;
+  say('cb','One last step. Tap Send message and we will reply to '+d.email+'.');
   options(['Send message'],'go',function(){send()});
+  var n=nudge=Date.now();setTimeout(function(){if(nudge===n&&opts&&opts.className.indexOf('go')>-1){var p=document.createElement('p');p.className='cb';p.textContent='Not sent yet. Tap Send message to finish.';log.insertBefore(p,opts);bottom()}},20000);
 }
 function goBack(){
-  if(!hist.length)return;var i=hist.pop(),s=steps[i];options(null);
+  if(!hist.length)return;nudge=0;var i=hist.pop(),s=steps[i];options(null);
   while(log.children.length>s.mark)log.lastChild.remove();
   delete d[s.k];idx=i-1;ask(true);
 }
 function send(){
-  cur=null;row.hidden=true;back.hidden=true;count.textContent='';options(null);var p=say('cb','Sending...');
+  nudge=0;cur=null;row.hidden=true;back.hidden=true;count.textContent='';options(null);var p=say('cb','Sending...');
   if(Date.now()-t0<3000){p.textContent='Something went wrong. Please email us at '+MAIL+'.';return}
   var data={access_key:'338dfda2-6706-4f9b-9720-7b8fad07832e',from_name:'BAOS website'};
   for(var k in d){if(d[k])data[k]=d[k]}
